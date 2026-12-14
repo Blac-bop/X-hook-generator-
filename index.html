@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>X Hook Generator - Version 1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f1419;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background-color: #16181c;
+      padding: 25px;
+      border-radius: 16px;
+      border: 1px solid #2f3336;
+    }
+    h1 {
+      font-size: 22px;
+      margin-top: 0;
+    }
+    p {
+      color: #71767b;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: 1px solid #2f3336;
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1d9bf0;
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1a8cd8;
+    }
+    .hook-box {
+      background-color: #000000;
+      border: 1px solid #2f3336;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>⚡ X Viral Hook Generator</h1>
+    <p>Type any topic below and generate 3 punchy tweet hooks.</p>
+
+    <input type="text" id="topicInput" placeholder="e.g., building in public, coding at 18, crypto...">
+    <button onclick="generateHooks()">Generate Hooks</button>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    function generateHooks() {
+      const topic = document.getElementById("topicInput").value.trim();
+      const resultsDiv = document.getElementById("results");
+
+      if (!topic) {
+        resultsDiv.innerHTML = "<div class='hook-box'>⚠️ Type a topic first!</div>";
+        return;
+      }
+
+      const hooks = [
+        `Most people overcomplicate ${topic}. Here is the 3-step blueprint nobody talks about: 🧵`,
+        `I spent the last 30 days obsessed with ${topic}. Here are 5 harsh truths I learned the hard way:`,
+        `Unpopular opinion: 99% of advice about ${topic} is completely outdated. Do this instead 👇`
+      ];
+
+      resultsDiv.innerHTML = hooks.map(hook => `<div class="hook-box">${hook}</div>`).join("");
+    }
+  </script>
+
+</body>
+</html>
